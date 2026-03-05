@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #050505;
+  --color-foreground: rgba(255, 255, 255, 0.9);
+  --font-sans: var(--font-inter);
+}
+
+@layer base {
+  body {
+    background-color: #050505;
+    color: rgba(255, 255, 255, 0.9);
+    overscroll-behavior: none; /* Helpful for scroll-based sites */
+  }
+
+  /* Hide scrollbar for cleaner look if desired, though optional */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #111;
+    border-radius: 4px;
+  }
+}
