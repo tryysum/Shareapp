@@ -20,8 +20,13 @@ export default function ScrollSequence() {
         // Start tracking when the top of the container hits the top of the viewport
         // End tracking when the bottom of the container hits the bottom of the viewport
         offset: ["start start", "end end"],
+
     });
 
+    const overlayOpacity = useTransform(scrollYProgress, [0, 0.22], [1, 0.35]);
+
+
+    
     // Map the 0-1 scroll progress to the frame index 1-240
     const frameIndex = useTransform(scrollYProgress, [0, 1], [1, FRAME_COUNT]);
 
@@ -104,8 +109,12 @@ export default function ScrollSequence() {
         };
 
         // Subscribing to framer-motion value changes to draw immediately
+
+        let smoothFrame = frameIndex.get();
+
         const unsubscribe = frameIndex.on("change", (latest) => {
-            requestAnimationFrame(() => drawFrame(latest));
+            smoothFrame += (latest - smoothFrame) * 0.15;
+            requestAnimationFrame(() => drawFrame(smoothFrame));
         });
 
         // Make sure we draw frame 1 as soon as it's ready if user hasn't scrolled yet
@@ -135,7 +144,11 @@ export default function ScrollSequence() {
                         </div>
                     </div>
                 )}
-
+                  <motion.div
+                  style={{ opacity: overlayOpacity }}
+                  className="hero-overlay absolute inset-0 pointer-events-none"
+                  />
+  
                 <canvas
                     ref={canvasRef}
                     className="h-full w-full object-contain"
@@ -163,7 +176,7 @@ export default function ScrollSequence() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                            className="mt-4 text-xl font-medium text-white/70 tracking-wide sm:text-2xl"
+                            className="mt-4 text-xl font-medium text-white/80 tracking-wide sm:text-2xl"
                         >
                             Silence, perfected.
                         </motion.p>
@@ -171,7 +184,7 @@ export default function ScrollSequence() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ duration: 1, delay: 0.4 }}
-                            className="mt-4 max-w-xl px-6 text-base text-white/50 font-normal sm:text-lg"
+                            className="mt-4 max-w-xl px-6 text-base text-white/65 font-normal sm:text-lg"
                         >
                             Flagship wireless noise cancelling, re‑engineered for a world that never stops.
                         </motion.p>
